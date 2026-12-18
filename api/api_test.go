@@ -68,7 +68,7 @@ var _ = Describe("API", func() {
 
 			Expect(res.Code).To(Equal(http.StatusInternalServerError))
 
-			GinkgoWriter.Printf(res.Body.String())
+			GinkgoWriter.Printf("%s", res.Body.String())
 
 			body := fixtures.MustJsonUnmarshal(&interfaces.ApiError{}, res.Body.String())
 			Expect(body.Status).To(Equal(http.StatusInternalServerError))
@@ -83,7 +83,7 @@ var _ = Describe("API", func() {
 
 			Expect(res.Code).To(Equal(http.StatusTeapot))
 
-			GinkgoWriter.Printf(res.Body.String())
+			GinkgoWriter.Printf("%s", res.Body.String())
 
 			body := fixtures.MustJsonUnmarshal(&interfaces.ApiError{}, res.Body.String())
 			Expect(body.Status).To(Equal(http.StatusTeapot))
