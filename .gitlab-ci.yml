@@ -7,7 +7,7 @@ stages:
 
 include:
   - project: devops/pipelines
-    ref: go@2.2.3
+    ref: go@2.3.0
     file:
       - /go/install.gitlab-ci.yml
       - /go/lint.gitlab-ci.yml
@@ -26,12 +26,12 @@ include:
       - /buildah/registry-dockerhub.gitlab-ci.yml
 
   - project: devops/pipelines
-    ref: references@1.6.0
+    ref: references@1.8.0
     file:
       - /references/github-token.gitlab-ci.yml
 
   - project: devops/pipelines
-    ref: references@1.6.0
+    ref: references@1.8.0
     file: /references/github-status.gitlab-ci.yml
     inputs:
       app_id_variable: PIPELINES_GITHUB_APP_ID
@@ -39,7 +39,7 @@ include:
       private_key_variable: PIPELINES_GITHUB_APP_PRIVATE_KEY
 
   - project: devops/pipelines
-    ref: references@1.6.0
+    ref: references@1.8.0
     file: /references/workflow.gitlab-ci.yml
 
 variables:
